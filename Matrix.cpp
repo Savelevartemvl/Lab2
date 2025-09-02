@@ -4,6 +4,7 @@
 #include <iostream>
 #include <cstring>
 #include <stdexcept>
+#include <algorithm>
 
 //Конструктор
 CSLRMatrix::CSLRMatrix(const double* diag, const double* lower_vals, 
