@@ -150,12 +150,10 @@ Vector Vector::operator*(const CSLRMatrix& mat) const {
     	}
 
     	// Обработка нижнего треугольника (симметричное умножение)
-    	const size_t k;
-	const double val;
 	for (size_t i = 0; i < n; ++i) {
         	for (size_t j = mat.getRowPtr(i); j < mat.getRowPtr(i+1); ++j) {
-            		k = mat.getColIndex(j);  // j < i (нижний треугольник)
-            		val = mat.getLowerValue(j);
+            		const size_t k = mat.getColIndex(j);  // j < i (нижний треугольник)
+            		const double val = mat.getLowerValue(j);
             
             		// Вклад в j-ю компоненту (a_ij * v_i)
             		result[k] += mas[i] * val;
